@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Train Transport Schedule</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --secondary: #10b981;
+        --bg-color: #f3f4f6;
+        --card-bg: #ffffff;
+        --text-main: #111827;
+        --text-muted: #6b7280;
+        --border-color: #e5e7eb;
+        --vip-bg: #fef3c7;
+        --vip-text: #d97706;
+        --vip-border: #fde68a;
+        --eco-bg: #e0e7ff;
+        --eco-text: #3730a3;
+        --eco-border: #c7d2fe;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.5;
+        padding: 30px 20px;
+      }
+
+      .container {
+        margin: 0 auto;
+        max-width: 1200px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        color: var(--text-main);
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 8px;
+      }
+
+      .header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      /* Stats Panel */
+      .stats-panel {
+        background-color: var(--card-bg);
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 20px;
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+      }
+
+      .stats-box {
+        padding: 0 10px;
+      }
+
+      .stats-box:first-child {
+        border-right: 1px solid var(--border-color);
+      }
+
+      .stats-box h3 {
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .stats-box ul {
+        list-style-type: none;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+      }
+
+      .stats-box li {
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--border-color);
+      }
+
+      .stats-box li:last-child {
+        border-bottom: none;
+      }
+
+      /* Search and Filter Form */
+      .search-container {
+        background-color: var(--card-bg);
+        padding: 20px 24px;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .search-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .input-group {
+        flex: 1 1 auto;
+        min-width: 140px;
+      }
+
+      .search-input,
+      .filter-select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--text-main);
+        font-family: inherit;
+        background-color: #fff;
+        transition: all 0.2s ease;
+      }
+
+      .search-input:focus,
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-hover);
+      }
+
+      .btn-success {
+        background-color: var(--secondary);
+        color: white;
+      }
+
+      .btn-success:hover {
+        background-color: #059669;
+      }
+
+      .btn-danger {
+        background-color: #fee2e2;
+        color: #dc2626;
+      }
+      .btn-danger:hover {
+        background-color: #fca5a5;
+      }
+
+      /* Cards Grid */
+      .trips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 24px;
+      }
+
+      .trip-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .trip-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .card-title:hover {
+        text-decoration: underline;
+      }
+
+      .line-badge {
+        background: #f3f4f6;
+        color: var(--text-muted);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .route {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .detail-value {
+        font-weight: 500;
+      }
+
+      .classes-container {
+        margin-top: auto;
+        border-top: 1px solid var(--border-color);
+        padding-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .class-badge {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid;
+        text-transform: uppercase;
+      }
+
+      .class-economy {
+        background-color: var(--eco-bg);
+        color: var(--eco-text);
+        border-color: var(--eco-border);
+      }
+
+      .class-vip {
+        background-color: var(--vip-bg);
+        color: var(--vip-text);
+        border-color: var(--vip-border);
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 40px;
+        background: var(--card-bg);
+        border-radius: 12px;
+        grid-column: 1 / -1;
+        color: var(--text-muted);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .stats-panel {
+          grid-template-columns: 1fr;
+        }
+        .stats-box:first-child {
+          border-right: none;
+          border-bottom: 1px solid var(--border-color);
+          padding-bottom: 20px;
+          margin-bottom: 20px;
+        }
+        .search-form {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .input-group {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>National Train Directory</h1>
+        <p>Search strictly filtered fast transport schedules and ticketing</p>
+      </div>
+
+      <!-- Overall Transport Statistics Panel -->
+      <div class="stats-panel">
+        <div class="stats-box">
+          <h3>Global Insights</h3>
+          <ul>
+            {% for t_type, count in type_counts.items() %}
+            <li>
+              <strong>{{ t_type }} Trains:</strong>
+              <span>{{ count }} Active Trips</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="stats-box">
+          <h3>Route Min/Max Costs</h3>
+          <ul>
+            {% for loc in line_stats %}
+            <li>
+              <strong>{{ loc.route }}</strong>
+              <span>
+                <span
+                  class="class-badge class-economy"
+                  style="padding: 2px 6px; font-size: 0.75rem"
+                  >Min: {{ loc.cheapest_price }} DZD</span
+                >
+                <span
+                  class="class-badge class-vip"
+                  style="padding: 2px 6px; font-size: 0.75rem"
+                >
+                  {% if loc.expensive_price != loc.cheapest_price %}Max: {{
+                  loc.expensive_price }} DZD{% else %}No VIP{% endif %}
+                </span>
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <form method="GET" action="/" class="search-form">
+          <div class="input-group">
+            <input
+              type="text"
+              name="search"
+              class="search-input"
+              placeholder="Partial Code (e.g. T1)"
+              value="{{ search_query }}"
+            />
+          </div>
+
+          <div class="input-group">
+            <select name="departure" class="filter-select">
+              <option value="">Any Departure</option>
+              {% for city in stations_list %}
+              <option
+                value="{{ city }}"
+                {%
+                if
+                city=""
+                ="filter_dep"
+                %}selected{%
+                endif
+                %}
+              >
+                {{ city }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="input-group">
+            <select name="arrival" class="filter-select">
+              <option value="">Any Arrival</option>
+              {% for city in stations_list %}
+              <option
+                value="{{ city }}"
+                {%
+                if
+                city=""
+                ="filter_arr"
+                %}selected{%
+                endif
+                %}
+              >
+                {{ city }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="input-group">
+            <select name="type" class="filter-select">
+              <option value="">Any Type</option>
+              {% for t in types_list %}
+              <option
+                value="{{ t }}"
+                {%
+                if
+                t=""
+                ="filter_type"
+                %}selected{%
+                endif
+                %}
+              >
+                {{ t }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="number"
+              name="max_price"
+              class="search-input"
+              placeholder="Max Price (DZD)"
+              value="{{ filter_price }}"
+            />
+          </div>
+
+          <div class="input-group" style="display: flex; gap: 8px">
+            <button type="submit" class="btn btn-primary" style="flex: 1">
+              Search
+            </button>
+            <a
+              href="/raw"
+              target="_blank"
+              class="btn btn-success"
+              style="flex: 1"
+              title="View raw XML correctly styled with XSLT"
+              >View XML</a
+            >
+            {% if search_query or filter_dep or filter_arr or filter_type or
+            filter_price %}
+            <a href="/" class="btn btn-danger">Clear</a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+
+      <div class="trips-grid">
+        {% for trip in trips %}
+        <div class="trip-card">
+          <div class="card-header">
+            <a href="/trip/{{ trip.trip_code }}" class="card-title"
+              >{{ trip.trip_code }}</a
+            >
+            <span class="line-badge">Line {{ trip.line_code }}</span>
+          </div>
+
+          <div class="route">
+            {{ trip.departure_city }}
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              style="color: var(--text-muted)"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+            {{ trip.arrival_city }}
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Schedule</span>
+              <span class="detail-value"
+                >{{ trip.schedule_departure }} - {{ trip.schedule_arrival
+                }}</span
+              >
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Train Type</span>
+              <span class="detail-value">{{ trip.type }}</span>
+            </div>
+            <div class="detail-item" style="grid-column: 1 / -1">
+              <span class="detail-label">Operating Days</span>
+              <span
+                class="detail-value"
+                style="font-size: 0.85rem; text-transform: uppercase"
+                >{{ trip.days }}</span
+              >
+            </div>
+          </div>
+
+          <div class="classes-container">
+            {% for ticket in trip.classes %}
+            <span
+              class="class-badge {% if ticket.type == 'VIP' %}class-vip{% else %}class-economy{% endif %}"
+            >
+              {{ ticket.type }}: {{ ticket.price }} DZD
+            </span>
+            {% endfor %}
+          </div>
+        </div>
+        {% else %}
+        <div class="no-results">
+          <h2>No trips found</h2>
+          <p style="margin-top: 10px">
+            Try adjusting your filters or search query.
+          </p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
