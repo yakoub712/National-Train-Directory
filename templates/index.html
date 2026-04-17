@@ -409,13 +409,7 @@
               {% for city in stations_list %}
               <option
                 value="{{ city }}"
-                {%
-                if
-                city=""
-                ="filter_dep"
-                %}selected{%
-                endif
-                %}
+                {% if city == filter_dep %}selected{% endif %}
               >
                 {{ city }}
               </option>
@@ -429,13 +423,7 @@
               {% for city in stations_list %}
               <option
                 value="{{ city }}"
-                {%
-                if
-                city=""
-                ="filter_arr"
-                %}selected{%
-                endif
-                %}
+                {% if city == filter_arr %}selected{% endif %}
               >
                 {{ city }}
               </option>
@@ -449,13 +437,7 @@
               {% for t in types_list %}
               <option
                 value="{{ t }}"
-                {%
-                if
-                t=""
-                ="filter_type"
-                %}selected{%
-                endif
-                %}
+                {% if t == filter_type %}selected{% endif %}
               >
                 {{ t }}
               </option>
