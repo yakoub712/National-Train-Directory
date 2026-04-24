@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -412,8 +411,7 @@
                 value="{{ city }}"
                 {%
                 if
-                city=""
-                ="filter_dep"
+                city == "filter_dep"
                 %}selected{%
                 endif
                 %}
@@ -432,8 +430,7 @@
                 value="{{ city }}"
                 {%
                 if
-                city=""
-                ="filter_arr"
+                city=="filter_arr"
                 %}selected{%
                 endif
                 %}
@@ -452,8 +449,7 @@
                 value="{{ t }}"
                 {%
                 if
-                t=""
-                ="filter_type"
+                t=="filter_type"
                 %}selected{%
                 endif
                 %}
