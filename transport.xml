@@ -3,7 +3,7 @@
 
 <transport>
 
-    <!-- List of stations -->
+    
     <stations>
         <station id="S01" name="Oran"/>
         <station id="S02" name="Algiers"/>
@@ -22,7 +22,7 @@
         <station id="S15" name="Constantine"/>
     </stations>
 
-    <!-- Train lines -->
+    
     <lines>
 
         <line code="L01" departure="S01" arrival="S02">

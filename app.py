@@ -5,7 +5,6 @@ import os
 
 app = Flask(__name__)
 
-# Helper function to get the absolute path for XML/XSL
 def get_file_path(filename):
     return os.path.join(os.path.dirname(__file__), filename)
 
@@ -18,18 +17,15 @@ def index():
     except Exception as e:
         return f"<h1>Error loading XML file: {e}</h1>", 500
 
-    # Dictionary to store station names by their ID
     stations = {}
     for station in root.findall('.//stations/station'):
         stations[station.get('id')] = station.get('name')
 
     all_trips = []
     
-    # Extract lists for dropdowns
     stations_list = sorted(list(stations.values()))
     types_list = sorted(list(set([t.get('type') for t in root.findall('.//trips/trip')])))
 
-    # --- ElementTree Statistics Calculations ---
     type_counts = {}
     line_stats = []
 
@@ -47,10 +43,8 @@ def index():
             t_code = trip.get('code')
             t_type = trip.get('type')
             
-            # Count the number of trips per train type
             type_counts[t_type] = type_counts.get(t_type, 0) + 1
             
-            # Find cheapest / most expensive trip inside this line
             for ticket_class in trip.findall('class'):
                 price = float(ticket_class.get('price'))
                 
@@ -72,7 +66,6 @@ def index():
                 'expensive_price': most_expensive_price
             })
 
-    # Get the search query and filters from the URL (if any)
     search_query = request.args.get('search', '').strip().upper()
     filter_dep = request.args.get('departure', '')
     filter_arr = request.args.get('arrival', '')
@@ -84,7 +77,6 @@ def index():
     except ValueError:
         max_price_val = None
 
-    # Iterate through all lines
     for line in root.findall('.//lines/line'):
         departure_city = stations.get(line.get('departure'), 'Unknown')
         arrival_city = stations.get(line.get('arrival'), 'Unknown')
@@ -93,7 +85,6 @@ def index():
             trip_code = trip.get('code')
             trip_type = trip.get('type')
             
-            # Use partial matching for search
             if search_query and search_query not in trip_code.upper():
                 continue
             if filter_dep and filter_dep != departure_city:
@@ -116,11 +107,9 @@ def index():
                     'price': ticket_class.get('price')
                 })
                 
-            # Filter by max price
             if max_price_val is not None and min_price_in_trip > max_price_val:
                 continue
 
-            # We want to display only the classes that are within the max_price if max_price is set
             if max_price_val is not None:
                 filtered_classes = [c for c in classes if float(c['price']) <= max_price_val]
             else:
@@ -209,7 +198,6 @@ def trip_details(trip_code):
 
     return render_template('trip_details.html', trip=trip_info)
 
-# Serve raw XML so XSLT works natively in browser over HTTP
 @app.route('/raw')
 def serve_xml():
     xml_path = get_file_path('transport.xml')
@@ -220,7 +208,6 @@ def serve_xml():
     except Exception as e:
         return f"XML not found: {e}", 404
 
-# Serve the XSLT file to the browser
 @app.route('/trains.xsl')
 def serve_xsl():
     xsl_path = get_file_path('trains.xsl')
