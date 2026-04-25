@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-  <!--mlkjhgfcvghjkl-->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,13 +25,11 @@
         --eco-text: #3730a3;
         --eco-border: #c7d2fe;
       }
-
-      * {
+       *{
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-
       body {
         font-family: "Inter", sans-serif;
         background-color: var(--bg-color);
@@ -40,30 +37,24 @@
         line-height: 1.5;
         padding: 30px 20px;
       }
-
       .container {
         margin: 0 auto;
         max-width: 1200px;
       }
-
       .header {
         text-align: center;
         margin-bottom: 40px;
       }
-
       h1 {
         color: var(--text-main);
         font-weight: 700;
         font-size: 2.5rem;
         margin-bottom: 8px;
       }
-
       .header p {
         color: var(--text-muted);
         font-size: 1.1rem;
       }
-
-      /* Stats Panel */
       .stats-panel {
         background-color: var(--card-bg);
         display: grid;
@@ -75,15 +66,12 @@
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         border: 1px solid var(--border-color);
       }
-
       .stats-box {
         padding: 0 10px;
       }
-
       .stats-box:first-child {
         border-right: 1px solid var(--border-color);
       }
-
       .stats-box h3 {
         color: var(--primary);
         font-size: 1.1rem;
@@ -99,7 +87,6 @@
         font-size: 0.95rem;
         color: var(--text-muted);
       }
-
       .stats-box li {
         margin-bottom: 8px;
         display: flex;
@@ -108,12 +95,9 @@
         padding-bottom: 6px;
         border-bottom: 1px dashed var(--border-color);
       }
-
       .stats-box li:last-child {
         border-bottom: none;
       }
-
-      /* Search and Filter Form */
       .search-container {
         background-color: var(--card-bg);
         padding: 20px 24px;
@@ -121,7 +105,6 @@
         box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
         margin-bottom: 30px;
       }
-
       .search-form {
         display: flex;
         flex-wrap: wrap;
@@ -129,12 +112,10 @@
         align-items: center;
         justify-content: center;
       }
-
       .input-group {
         flex: 1 1 auto;
         min-width: 140px;
       }
-
       .search-input,
       .filter-select {
         width: 100%;
@@ -147,14 +128,12 @@
         background-color: #fff;
         transition: all 0.2s ease;
       }
-
       .search-input:focus,
       .filter-select:focus {
         outline: none;
         border-color: var(--primary);
         box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
       }
-
       .btn {
         padding: 12px 20px;
         border: none;
@@ -167,25 +146,20 @@
         display: inline-block;
         text-align: center;
       }
-
       .btn-primary {
         background-color: var(--primary);
         color: white;
       }
-
       .btn-primary:hover {
         background-color: var(--primary-hover);
       }
-
       .btn-success {
         background-color: var(--secondary);
         color: white;
       }
-
       .btn-success:hover {
         background-color: #059669;
       }
-
       .btn-danger {
         background-color: #fee2e2;
         color: #dc2626;
@@ -193,14 +167,11 @@
       .btn-danger:hover {
         background-color: #fca5a5;
       }
-
-      /* Cards Grid */
       .trips-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
         gap: 24px;
       }
-
       .trip-card {
         background: var(--card-bg);
         border-radius: 16px;
@@ -213,12 +184,10 @@
         display: flex;
         flex-direction: column;
       }
-
       .trip-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
       }
-
       .card-header {
         display: flex;
         justify-content: space-between;
@@ -227,18 +196,15 @@
         padding-bottom: 12px;
         border-bottom: 1px solid var(--border-color);
       }
-
       .card-title {
         font-size: 1.25rem;
         font-weight: 700;
         color: var(--primary);
         text-decoration: none;
       }
-
       .card-title:hover {
         text-decoration: underline;
       }
-
       .line-badge {
         background: #f3f4f6;
         color: var(--text-muted);
@@ -247,7 +213,6 @@
         font-size: 0.85rem;
         font-weight: 600;
       }
-
       .route {
         font-size: 1.1rem;
         font-weight: 600;
@@ -257,7 +222,6 @@
         align-items: center;
         gap: 8px;
       }
-
       .details-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -265,12 +229,10 @@
         margin-bottom: 20px;
         font-size: 0.95rem;
       }
-
       .detail-item {
         display: flex;
         flex-direction: column;
       }
-
       .detail-label {
         font-size: 0.75rem;
         text-transform: uppercase;
@@ -279,11 +241,9 @@
         font-weight: 600;
         margin-bottom: 4px;
       }
-
       .detail-value {
         font-weight: 500;
       }
-
       .classes-container {
         margin-top: auto;
         border-top: 1px solid var(--border-color);
@@ -292,7 +252,6 @@
         flex-wrap: wrap;
         gap: 8px;
       }
-
       .class-badge {
         padding: 6px 12px;
         border-radius: 8px;
@@ -303,19 +262,16 @@
         border: 1px solid;
         text-transform: uppercase;
       }
-
       .class-economy {
         background-color: var(--eco-bg);
         color: var(--eco-text);
         border-color: var(--eco-border);
       }
-
       .class-vip {
         background-color: var(--vip-bg);
         color: var(--vip-text);
         border-color: var(--vip-border);
       }
-
       .no-results {
         text-align: center;
         padding: 40px;
@@ -324,8 +280,6 @@
         grid-column: 1 / -1;
         color: var(--text-muted);
       }
-
-      /* Responsive */
       @media (max-width: 768px) {
         .stats-panel {
           grid-template-columns: 1fr;
@@ -352,8 +306,6 @@
         <h1>National Train Directory</h1>
         <p>Search strictly filtered fast transport schedules and ticketing</p>
       </div>
-
-      <!-- Overall Transport Statistics Panel -->
       <div class="stats-panel">
         <div class="stats-box">
           <h3>Global Insights</h3>
@@ -391,7 +343,6 @@
           </ul>
         </div>
       </div>
-
       <div class="search-container">
         <form method="GET" action="/" class="search-form">
           <div class="input-group">
@@ -403,7 +354,6 @@
               value="{{ search_query }}"
             />
           </div>
-
           <div class="input-group">
             <select name="departure" class="filter-select">
               <option value="">Any Departure</option>
@@ -422,7 +372,6 @@
               {% endfor %}
             </select>
           </div>
-
           <div class="input-group">
             <select name="arrival" class="filter-select">
               <option value="">Any Arrival</option>
@@ -441,7 +390,6 @@
               {% endfor %}
             </select>
           </div>
-
           <div class="input-group">
             <select name="type" class="filter-select">
               <option value="">Any Type</option>
@@ -460,7 +408,6 @@
               {% endfor %}
             </select>
           </div>
-
           <div class="input-group">
             <input
               type="number"
@@ -470,7 +417,6 @@
               value="{{ filter_price }}"
             />
           </div>
-
           <div class="input-group" style="display: flex; gap: 8px">
             <button type="submit" class="btn btn-primary" style="flex: 1">
               Search
@@ -490,7 +436,6 @@
           </div>
         </form>
       </div>
-
       <div class="trips-grid">
         {% for trip in trips %}
         <div class="trip-card">
@@ -500,7 +445,6 @@
             >
             <span class="line-badge">Line {{ trip.line_code }}</span>
           </div>
-
           <div class="route">
             {{ trip.departure_city }}
             <svg
@@ -521,7 +465,6 @@
             </svg>
             {{ trip.arrival_city }}
           </div>
-
           <div class="details-grid">
             <div class="detail-item">
               <span class="detail-label">Schedule</span>
@@ -543,7 +486,6 @@
               >
             </div>
           </div>
-
           <div class="classes-container">
             {% for ticket in trip.classes %}
             <span
